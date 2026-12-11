@@ -52,7 +52,7 @@
 
   .team-grid-item-info {
     display: grid;
-    padding: var(--space-8);
+    padding: var(--space-8) 0;
   }
 
   .team-grid-item-name {

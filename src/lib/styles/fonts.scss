@@ -2,5 +2,6 @@
 @use "@fontsource-variable/inter/scss" as inter;
 @include fontsource.faces(
   $metadata: inter.$metadata,
-  $subsets: "latin"
+  $subsets: "latin",
+  $axes: (wght, opsz)
 );

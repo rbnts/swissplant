@@ -163,7 +163,7 @@
         <li class="navigation-item">
           <a
             class="navigation-link"
-            class:active={item.route === route}
+            aria-current={item.route === route ? "page" : undefined}
             href={resolve(item.route, { lang })}
           >{item[lang]}</a>
         </li>
@@ -171,13 +171,13 @@
       <li class="navigation-item">
         <a
           class="navigation-language-toggle"
-          class:active={lang === "de"}
+          aria-current={lang === "de" ? "true" : undefined}
           data-sveltekit-reset="false"
           href={resolve(route, { lang: "de" })}
         >DE</a>
         <a
           class="navigation-language-toggle"
-          class:active={lang === "en"}
+          aria-current={lang === "en" ? "true" : undefined}
           data-sveltekit-reset="false"
           href={resolve(route, { lang: "en" })}
         >EN</a>
@@ -187,6 +187,8 @@
 </nav>
 
 <style lang="scss">
+  @use "#lib/styles/media-queries" as media-queries;
+
   .navigation {
     position: fixed;
     inset: var(--space-16) 0 auto;
@@ -226,7 +228,11 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    padding: var(--space-32);
+    padding: var(--space-24);
+
+    @include media-queries.above-phone {
+      padding: var(--space-32);
+    }
   }
 
   .navigation-bar-logo,
@@ -341,7 +347,7 @@
 
   .navigation-link,
   .navigation-language-toggle {
-    &.active {
+    &[aria-current] {
       // safari workaround
       text-decoration-line: underline;
       text-decoration-thickness: 2px;

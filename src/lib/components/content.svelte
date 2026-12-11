@@ -24,8 +24,10 @@
 
       table {
         width: 100%;
-        border-collapse: collapse;
+        overflow: clip;
+        border-spacing: 0;
         border: 1px solid var(--color-black-05);
+        border-radius: var(--space-16);
 
         tr:nth-child(odd) {
           background-color: var(--color-black-05);
@@ -33,10 +35,12 @@
 
         td {
           padding: var(--space-8);
+          hyphens: auto;
+          /* stylelint-disable-next-line plugin/use-baseline -- progressive enhancement */
+          hyphenate-limit-chars: auto 8 4;
 
           &:first-child {
             font-weight: 700;
-            hyphens: auto;
           }
         }
       }

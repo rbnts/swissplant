@@ -16,6 +16,8 @@ h1,
 h2,
 h3 {
   hyphens: auto;
+  /* stylelint-disable-next-line plugin/use-baseline -- progressive enhancement */
+  hyphenate-limit-chars: 10 4 4;
   text-wrap: balance;
 }
 
