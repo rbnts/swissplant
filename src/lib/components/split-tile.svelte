@@ -28,7 +28,7 @@
   const { even, title, description, cta, ...variant }: Props = $props();
 </script>
 
-<section class="split-tile" class:even>
+<section class={["split-tile", { even }]}>
   {#if variant.type === "iframe"}
     <div class="split-tile-iframe">
       <Iframe {...variant.iframe} />

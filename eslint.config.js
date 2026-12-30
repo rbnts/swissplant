@@ -1,7 +1,6 @@
 import sweet from "eslint-config-sweet";
 import svelte from "eslint-plugin-svelte";
 import { defineConfig, includeIgnoreFile } from "eslint/config";
-import globals from "globals";
 import ts from "typescript-eslint";
 
 export default defineConfig(
@@ -22,13 +21,6 @@ export default defineConfig(
             params: false
           }
         }
-      ],
-      // sveltekit mandates `prerender` exactly
-      "unicorn/consistent-boolean-name": [
-        "error",
-        {
-          ignore: ["^prerender$"]
-        }
       ]
     }
   },
@@ -37,11 +29,6 @@ export default defineConfig(
     languageOptions: {
       parserOptions: {
         parser: ts.parser
-      },
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-        App: "readonly"
       }
     },
     extends: [svelte.configs.recommended],
@@ -49,7 +36,6 @@ export default defineConfig(
       // svelte specifics
       "unicorn/prefer-global-this": "off",
       "unicorn/name-replacements": "off",
-      "unicorn/no-top-level-assignment-in-function": "off",
       "init-declarations": "off",
       "prefer-const": "off",
 
@@ -79,7 +65,6 @@ export default defineConfig(
           allowedClassNames: ["sr-only"]
         }
       ],
-      "svelte/prefer-class-directive": "error",
       "svelte/prefer-const": "error",
       "svelte/prefer-derived-over-derived-by": "error",
       "svelte/prefer-style-directive": "error",

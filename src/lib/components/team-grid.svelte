@@ -60,7 +60,7 @@
   }
 
   .team-grid-item-image {
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: var(--space-16);
   }

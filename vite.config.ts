@@ -12,12 +12,5 @@ export default defineConfig({
       },
       preprocess: vitePreprocess()
     })
-  ],
-  css: {
-    preprocessorOptions: {
-      scss: {
-        quietDeps: true
-      }
-    }
-  }
+  ]
 });
